@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produk — Rini Collection</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Inter, Arial, sans-serif;
+        background: #f6f4f2;
+      }
+      header {
+        background: linear-gradient(90deg, #7fb3ff, #559eff);
+        color: white;
+        padding: 22px 16px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+      }
+      .nav-wrap {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 16px;
+        font-weight: 600;
+      }
+      main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      .top-controls {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      select,
+      input {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        padding: 12px;
+        cursor: pointer;
+      }
+      .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-content {
+        background: white;
+        max-width: 480px;
+        width: 100%;
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .modal img {
+        width: 100%;
+        border-radius: 12px;
+      }
+
+      footer {
+        margin-top: 40px;
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="nav-wrap">
+        <h1>Rini Collection</h1>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="produk.html">Produk</a>
+          <a href="kontak.html">Kontak</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <h2>Daftar Produk</h2>
+
+      <div class="top-controls">
+        <select id="filter">
+          <option value="all">Semua Kategori</option>
+          <option value="sprei">Sprei</option>
+          <option value="bedcover">Bedcover</option>
+          <option value="karpet">Karpet</option>
+          <option value="kasur">Kasur</option>
+          <option value="bantal">Bantal</option>
+          <option value="guling">Guling</option>
+          <option value="korden">Korden</option>
+        </select>
+        <input type="text" id="search" placeholder="Cari produk…" />
+      </div>
+
+      <div class="grid" id="product-grid"></div>
+    </main>
+
+    <div class="modal" id="modal">
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+
+    <footer>© 2023 Rini Collection — 0813-9138-8438</footer>
+
+    <script>
+      const PRODUCTS = [
+        {
+          key: "sprei",
+          title: "Sprei Minimalis Premium",
+          price: "Rp 75.000",
+          img: "https://images.pexels.com/photos/6316045/pexels-photo-6316045.jpeg?auto=compress&cs=tinysrgb&w=800",
+          desc: "Sprei minimalis warna netral, lembut dan adem.",
+        },
+
+        {
+          key: "bedcover",
+          title: "Bedcover Estetik Beige",
+          price: "Rp 180.000",
+          img: "https://images.pexels.com/photos/6316062/pexels-photo-6316062.jpeg?auto=compress&cs=tinysrgb&w=800",
+          desc: "Bedcover tebal dan nyaman dengan motif minimalis.",
+        },
+
+        {
+          key: "karpet",
+          title: "Karpet Bulu Lembut 2x3m",
+          price: "Rp 250.000",
+          img: "https://images.pexels.com/photos/14348261/pexels-photo-14348261.jpeg?auto=compress&cs=tinysrgb&w=800",
+          desc: "Karpet bulu lembut, cocok untuk kamar tidur.",
+        },
+
+        {
+          key: "kasur",
+          title: "Kasur Busa Premium",
+          price: "Rp 1.250.000",
+          img: "https://images.pexels.com/photos/7191983/pexels-photo-7191983.jpeg?auto=compress&cs=tinysrgb&w=800",
+          desc: "Kasur busa empuk, nyaman untuk tidur nyenyak.",
+        },
+
+        {
+          key: "bantal",
+          title: "Bantal Empuk Memory Foam",
+          price: "Rp 80.000",
+          img: "https://images.pexels.com/photos/3771069/pexels-photo-3771069.jpeg?auto=compress&cs=tinysrgb&w=800",
+          desc: "Bantal lembut dan mendukung postur leher.",
+        },
+
+        {
+          key: "guling",
+          title: "Guling Premium Lembut",
+          price: "Rp 100.000",
+          img: "https://images.pexels.com/photos/6316053/pexels-photo-6316053.jpeg?auto=compress&cs=tinysrgb&w=800",
+          desc: "Guling empuk dan nyaman dipeluk.",
+        },
+
+        {
+          key: "korden",
+          title: "Korden Minimalis Cream",
+          price: "Rp 150.000",
+          img: "https://images.pexels.com/photos/6316063/pexels-photo-6316063.jpeg?auto=compress&cs=tinysrgb&w=800",
+          desc: "Korden warna cream, cocok untuk estetika kamar modern.",
+        },
+      ];
+
+      const grid = document.getElementById("product-grid");
+      const filter = document.getElementById("filter");
+      const search = document.getElementById("search");
+      const modal = document.getElementById("modal");
+      const modalContent = document.getElementById("modal-content");
+
+      function render() {
+        let cat = filter.value;
+        let key = search.value.toLowerCase();
+        grid.innerHTML = "";
+        PRODUCTS.filter(
+          (p) =>
+            (cat === "all" || p.key === cat) &&
+            p.title.toLowerCase().includes(key)
+        ).forEach((p) => {
+          let c = document.createElement("div");
+          c.className = "card";
+          c.innerHTML = `
+      <img src="${p.img}">
+      <h3>${p.title}</h3>
+      <p style="color:#559eff;font-weight:700">${p.price}</p>
+    `;
+          c.onclick = () => openModal(p);
+          grid.appendChild(c);
+        });
+      }
+
+      function openModal(p) {
+        modalContent.innerHTML = `
+    <img src="${p.img}">
+    <h2>${p.title}</h2>
+    <p>${p.desc}</p>
+    <p style="color:#559eff;font-size:20px;font-weight:700">${p.price}</p>
+
+    <a href="https://wa.me/6281391388438?text=Saya%20ingin%20beli%20${encodeURIComponent(
+      p.title
+    )}"
+       style="display:block;background:#559eff;color:white;padding:12px;border-radius:10px;
+       text-align:center;font-weight:700;margin-top:15px;text-decoration:none">
+       Beli via WhatsApp
+    </a>
+
+    <button onclick="modal.style.display='none'"
+      style="margin-top:15px;padding:12px;width:100%;border:none;border-radius:8px;background:#ddd">
+      Tutup
+    </button>
+  `;
+        modal.style.display = "flex";
+      }
+
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.style.display = "none";
+      };
+
+      filter.onchange = render;
+      search.oninput = render;
+      render();
+    </script>
+  </body>
+</html>
